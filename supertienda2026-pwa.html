@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SuperTienda 2026 - Plataforma Mayorista</title>
+
+  <!-- ═══ PWA MANIFEST (inline) ═══ -->
+  <script>
+    const manifestData = {
+      name: "SuperTienda 2026",
+      short_name: "SuperTienda",
+      description: "Plataforma Mayorista — Catálogo, Cobros WhatsApp y Portal de Pagos",
+      start_url: "./",
+      display: "standalone",
+      orientation: "portrait-primary",
+      background_color: "#0a0c14",
+      theme_color: "#25D366",
+      lang: "es",
+      categories: ["business", "shopping", "finance"],
+      icons: [
+        { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI0IiBmaWxsPSIjMGExYzE0Ii8+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNCIgZmlsbD0idXJsKCNnKSIvPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iMTI4Ij48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWFhYjRlIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjVkMzY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRleHQgeD0iNjQiIHk9Ijg1IiBmb250LXNpemU9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4+aDzwvdGV4dD48L3N2Zz4=", sizes: "128x128", type: "image/svg+xml" },
+        { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjQ4IiBmaWxsPSJ1cmwoI2cpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIyNTYiIHkyPSIyNTYiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxYWFiNGUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNWQzNjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48dGV4dCB4PSIxMjgiIHk9IjE3MCIgZm9udC1zaXplPSIxNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfj5o8L3RleHQ+PC9zdmc+", sizes: "256x256", type: "image/svg+xml" },
+        { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxYWFiNGUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNWQzNjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48dGV4dCB4PSIyNTYiIHk9IjM0MCIgZm9udC1zaXplPSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfj5o8L3RleHQ+PC9zdmc+", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ],
+      shortcuts: [
+        { name: "Catálogo", short_name: "Tienda", description: "Ver productos", url: "./?page=catalog", icons: [{ src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🛒</text></svg>", sizes: "64x64" }] },
+        { name: "Cobros WA", short_name: "Cobros", description: "Gestionar deudas", url: "./?page=cobros", icons: [{ src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💰</text></svg>", sizes: "64x64" }] }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifestData)], {type:"application/json"});
+    const manifestURL = URL.createObjectURL(blob);
+    document.write('<link rel="manifest" href="' + manifestURL + '">');
+  </script>
+
+  <!-- ═══ PWA META TAGS ═══ -->
+  <!-- iOS / iPadOS / macOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SuperTienda">
+  <!-- Android / Chrome -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#25D366">
+  <meta name="application-name" content="SuperTienda 2026">
+  <!-- Windows -->
+  <meta name="msapplication-TileColor" content="#0a0c14">
+  <meta name="msapplication-tap-highlight" content="no">
+  <!-- SEO / Share -->
+  <meta name="description" content="Plataforma mayorista con catálogo, cobros WhatsApp y portal de pagos integrado.">
+  <meta property="og:title" content="SuperTienda 2026">
+  <meta property="og:description" content="Plataforma mayorista digital — Caracas, VE">
+  <meta property="og:type" content="website">
+
+  <!-- iOS Splash Screens (iPhone/iPad) -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    #loading {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0a0c14, #0d1020);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; color: #f0eeff; font-family: 'Syne', sans-serif;
+      transition: opacity .5s ease;
+    }
+    .loading-spinner {
+      width: 56px; height: 56px;
+      border: 3px solid rgba(255,255,255,.1);
+      border-left: 3px solid #25D366;
+      border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .loading-sub { font-size: 13px; opacity: .6; }
+
+    /* PWA Install Banner */
+    #pwa-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
+      background: linear-gradient(135deg, #0d1020, #0a1a0e);
+      border-top: 1px solid rgba(37,211,102,.25);
+      padding: 14px 20px; display: flex; align-items: center; gap: 14px;
+      animation: slideUpBanner .4s ease both; backdrop-filter: blur(20px);
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+    @keyframes slideUpBanner { from { transform: translateY(100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
+    #pwa-banner .pwa-icon { width:48px; height:48px; border-radius:12px;
+      background: linear-gradient(135deg,#1aab4e,#25D366); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+    #pwa-banner .pwa-text { flex:1; }
+    #pwa-banner .pwa-title { font-family:'Syne',sans-serif; font-weight:800; font-size:14px; color:#fff; margin-bottom:2px; }
+    #pwa-banner .pwa-sub { font-size:11px; color:rgba(240,238,255,.55); }
+    #pwa-banner .pwa-install { padding:9px 18px; background:linear-gradient(135deg,#25D366,#1aab4e); color:#fff; border:none;
+      border-radius:999px; font-weight:700; font-size:13px; cursor:pointer; flex-shrink:0; font-family:inherit; white-space:nowrap; }
+    #pwa-banner .pwa-close { width:28px; height:28px; border-radius:50%; border:1px solid rgba(255,255,255,.12);
+      background:none; color:rgba(255,255,255,.4); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+
+    /* iOS Install Tooltip */
+    #ios-tip {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #1a1a2e; border: 1px solid rgba(37,211,102,.3); border-radius: 16px;
+      padding: 14px 18px; z-index: 9001; max-width: 320px; width: 90%;
+      text-align: center; display: none; animation: fadeUp .3s ease;
+    }
+    #ios-tip .ios-tip-title { font-weight:700; color:#fff; font-size:14px; margin-bottom:8px; }
+    #ios-tip .ios-tip-steps { font-size:12px; color:rgba(240,238,255,.65); line-height:1.7; }
+    #ios-tip .ios-tip-close { margin-top:10px; padding:6px 16px; background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12); border-radius:999px; color:rgba(255,255,255,.6);
+      cursor:pointer; font-size:12px; font-family:inherit; }
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">SuperTienda 2026</div>
+  <div class="loading-sub">Cargando plataforma mayorista…</div>
+</div>
+
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ═══════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════
+const PRODUCTS = [
+  { id:1,  name:"Ajo Fresco",      desc:"Ajo de primera calidad para uso comercial y distribución.", price:8.50,  stock:120, min:15, emoji:"🧄", cat:"Vegetales" },
+  { id:2,  name:"Cebolla Roja",    desc:"Ideal para empanadas, sopas y ventas al mayor.",            price:5.30,  stock:90,  min:10, emoji:"🧅", cat:"Vegetales" },
+  { id:3,  name:"Tomate Madurado", desc:"Tomate fresco para venta directa o reparto.",               price:4.20,  stock:80,  min:12, emoji:"🍅", cat:"Vegetales" },
+  { id:4,  name:"Papa Blanca",     desc:"Papa de buen tamaño para ventas y distribución.",           price:3.10,  stock:70,  min:10, emoji:"🥔", cat:"Tubérculos" },
+  { id:5,  name:"Arroz Premium",   desc:"Arroz de 1 kg para comercio y reparto.",                   price:6.00,  stock:150, min:20, emoji:"🌾", cat:"Granos" },
+  { id:6,  name:"Zanahoria",       desc:"Zanahoria fresca seleccionada, ideal para sopas.",         price:3.80,  stock:60,  min:8,  emoji:"🥕", cat:"Vegetales" },
+  { id:7,  name:"Pimentón Rojo",   desc:"Pimentón dulce de primera, colorido y fresco.",            price:7.20,  stock:45,  min:8,  emoji:"🫑", cat:"Vegetales" },
+  { id:8,  name:"Limón",           desc:"Limón jugoso para uso gastronómico o venta.",              price:2.90,  stock:200, min:25, emoji:"🍋", cat:"Frutas" },
+];
+
+const CATEGORIES = ["Todos","Vegetales","Tubérculos","Granos","Frutas"];
+
+const OFFERS = [
+  { id:1, name:"Ajo Fresco",      emoji:"🧄", originalPrice:8.50, offerPrice:6.50, discount:24, stock:120, tag:"Más vendido", desc:"Oferta del día — precio mayorista especial.", until:"Hoy 11:59 PM" },
+  { id:3, name:"Tomate Madurado", emoji:"🍅", originalPrice:4.20, offerPrice:3.00, discount:29, stock:80,  tag:"Liquidación", desc:"Stock disponible hoy solamente.",             until:"Hoy 11:59 PM" },
+  { id:5, name:"Arroz Premium",   emoji:"🌾", originalPrice:6.00, offerPrice:4.80, discount:20, stock:150, tag:"Combo mayor", desc:"Compras +10 kg con precio especial.",         until:"Hoy 11:59 PM" },
+  { id:7, name:"Pimentón Rojo",   emoji:"🫑", originalPrice:7.20, offerPrice:5.50, discount:24, stock:45,  tag:"Poco stock",  desc:"Últimas unidades con precio de oferta.",      until:"Hoy 11:59 PM" },
+];
+
+// ═══════════════════════════════════════════════════
+//  TASA BCV PRECARGADA (actualizable sin internet)
+// ═══════════════════════════════════════════════════
+// Última tasa BCV oficial registrada — se actualiza automáticamente
+// si hay conexión, si no usa este valor como fallback garantizado
+const BCV_PRELOADED = {
+  rate: 46.80,          // ← Tasa BCV oficial precargada
+  date: "10/05/2026",   // ← Fecha de esa tasa
+  source: "BCV Oficial"
+};
+
+async function fetchBCVRate() {
+  // Intenta obtener tasa actualizada de múltiples fuentes
+  const sources = [
+    async () => {
+      const r = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+      const d = await r.json();
+      if (d?.rates?.VES && d.rates.VES > 1) return d.rates.VES;
+      throw new Error("sin datos VES");
+    },
+    async () => {
+      const r = await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json");
+      const d = await r.json();
+      if (d?.usd?.ves && d.usd.ves > 1) return d.usd.ves;
+      throw new Error("sin datos VES");
+    }
+  ];
+  for (const src of sources) {
+    try { const rate = await src(); return { rate, live: true }; } catch(_) {}
+  }
+  return { rate: BCV_PRELOADED.rate, live: false };
+}
+
+const DEMO_CONTACTS = [
+  { id:1, name:"María González", phone:"584241234567", monto:85.00,  venc:"2026-05-08", pagado:false, notas:"Cliente frecuente",   limite:200 },
+  { id:2, name:"Carlos Pérez",   phone:"584121234568", monto:120.50, venc:"2026-05-10", pagado:false, notas:"Fiado máx $200",       limite:200 },
+  { id:3, name:"Ana Rodríguez",  phone:"584261234569", monto:45.00,  venc:"2026-05-15", pagado:true,  notas:"Pago puntual siempre", limite:150 },
+  { id:4, name:"Luis Martínez",  phone:"584141234570", monto:200.00, venc:"2026-05-05", pagado:false, notas:"Deuda mayor urgente",  limite:300 },
+];
+
+// ═══════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════
+const fmt = n => "$" + Number(n).toFixed(2);
+const toBs = (usd, rate) => rate ? "Bs " + (usd * rate).toFixed(2) : "–";
+const stockColor = (s, m) => s <= m ? "#ef4444" : s <= m * 2 ? "#f59e0b" : "#22c55e";
+const nowDate = new Date().toISOString().split("T")[0];
+const isOverdue = c => !c.pagado && c.venc < nowDate;
+const isToday   = c => !c.pagado && c.venc === nowDate;
+
+// ═══════════════════════════════════════════════════
+//  GLOBAL CSS
+// ═══════════════════════════════════════════════════
+const css = `
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0c14; --bg2:#0d1020;
+  --surface:rgba(255,255,255,.04); --surface2:rgba(255,255,255,.07); --surface3:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.18);
+  --blue:#2563eb; --blue2:#3b82f6; --blue-glow:rgba(37,99,235,.35);
+  --wa:#25D366; --neon:#7c3fff; --neon2:#a259ff;
+  --cyan:#00d4ff; --gold:#fbbf24; --pink:#ff6bbd; --mint:#00ffb3;
+  --red:#ef4444; --amber:#f59e0b;
+  --txt:#f0eeff; --txt2:rgba(240,238,255,.65); --txt3:rgba(240,238,255,.35);
+  --success:#22c55e; --danger:#ef4444;
+  --r:10px; --rl:14px; --rxl:20px;
+}
+html,body{background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes toast{0%{opacity:0;transform:translateX(110%)}10%,88%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(110%)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}50%{transform:translate(35px,-25px) scale(1.07)}100%{transform:translate(-18px,45px) scale(.96)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes iconBreath{0%,100%{box-shadow:0 0 20px rgba(37,211,102,.4)}50%{box-shadow:0 0 40px rgba(37,211,102,.75)}}
+
+/* BACKGROUND */
+.bg-canvas{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:.2;animation:orbFloat 14s ease-in-out infinite alternate}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,#7c3fff,transparent 65%);top:-150px;left:-150px;animation-duration:17s}
+.orb2{width:450px;height:450px;background:radial-gradient(circle,#2563eb,transparent 65%);top:20%;right:-100px;animation-duration:13s;animation-delay:-5s}
+.orb3{width:380px;height:380px;background:radial-gradient(circle,#00d4ff,transparent 65%);bottom:5%;left:10%;animation-duration:19s;animation-delay:-9s}
+.orb4{width:300px;height:300px;background:radial-gradient(circle,#25D366,transparent 65%);bottom:-60px;right:8%;animation-duration:14s;animation-delay:-3s}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:50px 50px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black 20%,transparent 100%)}
+
+/* APP */
+.app{display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:1}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:200;background:rgba(10,12,20,.88);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);padding:0 20px;
+  display:flex;align-items:center;gap:14px;height:64px;animation:slideDown .45s cubic-bezier(.25,.46,.45,.94) both}
+.topbar-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.topbar-icon{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#1aab4e,var(--wa));
+  display:flex;align-items:center;justify-content:center;font-size:20px;animation:iconBreath 3s ease-in-out infinite;flex-shrink:0}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;
+  background:linear-gradient(135deg,#fff 0%,var(--wa) 60%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.topbar-badge{display:inline-block;padding:2px 7px;background:linear-gradient(135deg,var(--neon),var(--neon2));
+  border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;
+  margin-left:5px;vertical-align:middle;-webkit-text-fill-color:#fff}
+.topbar-sub{font-size:10px;color:var(--txt3);margin-top:1px}
+.topbar-nav{display:flex;gap:6px;margin:0 auto}
+.tnav{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--txt3);
+  border:1px solid var(--border);background:none;cursor:pointer;transition:all .2s;font-family:inherit}
+.tnav:hover{border-color:var(--border2);color:#fff}
+.tnav.active{background:linear-gradient(135deg,var(--wa),#1aab4e);border-color:transparent;color:#fff;
+  box-shadow:0 0 18px rgba(37,211,102,.4)}
+.topbar-actions{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.cart-pill{position:relative;padding:8px 16px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--border);color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:all .2s;font-family:inherit}
+.cart-pill:hover{border-color:var(--border2);color:#fff}
+.cart-pill.bounce{animation:bounce .4s ease}
+.badge{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;
+  background:var(--red);color:#fff;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+
+/* TICKER */
+.ticker-wrap{position:relative;overflow:hidden;background:rgba(255,255,255,.02);
+  border-bottom:1px solid var(--border);height:32px;display:flex;align-items:center}
+.ticker-track{display:flex;animation:ticker 35s linear infinite;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 32px;
+  font-size:11px;color:var(--txt3);font-weight:500}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,rgba(37,211,102,.05) 0%,transparent 50%,rgba(37,99,235,.05) 100%);
+  padding:3.5rem 2rem 2.5rem;text-align:center;border-bottom:1px solid var(--border)}
+.hero h1{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:900;margin-bottom:.6rem;
+  background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.hero p{font-size:.96rem;color:var(--txt2);margin-bottom:1.6rem;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.65}
+.hero-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn-primary{padding:11px 22px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;
+  border:none;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;
+  cursor:pointer;transition:all .2s}
+.btn-primary:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{padding:11px 22px;background:var(--surface);border:1px solid var(--border);color:var(--txt2);
+  border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--border2);color:#fff}
+
+/* SECTION */
+.section{padding:1.8rem 2rem;max-width:1200px;margin:0 auto;width:100%;animation:fadeUp .4s ease both}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.75rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:#fff}
+.sec-sub{font-size:.76rem;color:var(--txt3);margin-top:.18rem}
+
+/* FILTERS + SEARCH */
+.filters{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem}
+.filter-btn{padding:.34rem .82rem;border-radius:999px;font-size:.76rem;font-weight:600;
+  border:1px solid var(--border);background:none;color:var(--txt2);cursor:pointer;transition:all .18s;font-family:inherit}
+.filter-btn:hover{border-color:var(--border2);color:#fff}
+.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-ico{position:absolute;left:.7rem;color:var(--txt3);font-size:.8rem;pointer-events:none}
+.search-input{background:var(--surface2);border:1px solid var(--border);border-radius:999px;
+  padding:.42rem 1rem .42rem 2.1rem;font-family:inherit;font-size:.8rem;color:var(--txt);
+  outline:none;width:190px;transition:all .2s}
+.search-input:focus{border-color:var(--blue2);width:230px}
+.search-input::placeholder{color:var(--txt3)}
+
+/* PRODUCT GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);
+  overflow:hidden;transition:all .25s;display:flex;flex-direction:column;animation:fadeUp .4s ease both}
+.product-card:hover{border-color:rgba(96,165,250,.35);transform:translateY(-4px);
+  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px rgba(96,165,250,.1)}
+.product-img{height:120px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface2);font-size:2.8rem;position:relative}
+.p-cat{position:absolute;top:.5rem;left:.5rem;font-size:.62rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:.18rem .5rem;border-radius:999px;
+  background:rgba(37,99,235,.18);color:var(--blue2);border:1px solid rgba(96,165,250,.15)}
+.p-stock{position:absolute;top:.5rem;right:.5rem;font-size:.61rem;font-weight:700;padding:.18rem .48rem;border-radius:999px}
+.product-body{padding:.85rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.p-name{font-size:.87rem;font-weight:700;color:#fff}
+.p-desc{font-size:.73rem;color:var(--txt3);line-height:1.5}
+.p-price{font-size:1.1rem;font-weight:800;color:var(--blue2);font-family:'DM Mono',monospace;margin-top:auto;padding-top:.4rem}
+.p-actions{display:flex;gap:.38rem;align-items:center;margin-top:.55rem}
+.qty-ctrl{display:flex;align-items:center;gap:.25rem;background:var(--surface2);
+  border-radius:999px;padding:.16rem .3rem;border:1px solid var(--border)}
+.qty-btn{width:22px;height:22px;border-radius:50%;border:none;background:var(--surface3);
+  color:var(--txt2);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;font-family:inherit;line-height:1}
+.qty-btn:hover{background:var(--blue);color:#fff}
+.qty-val{font-size:.8rem;font-weight:600;color:#fff;min-width:18px;text-align:center;font-family:'DM Mono',monospace}
+.add-btn{flex:1;padding:.46rem;background:var(--blue);color:#fff;border:none;border-radius:999px;
+  font-family:inherit;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .2s}
+.add-btn:hover{filter:brightness(1.12)}
+.add-btn.added{background:#16a34a}
+.add-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* CART */
+.cart-layout{display:grid;grid-template-columns:1fr 320px;gap:1.2rem;align-items:start}
+.cart-items{display:flex;flex-direction:column;gap:.65rem}
+.cart-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);
+  padding:.85rem 1rem;display:flex;align-items:center;gap:.85rem;animation:fadeUp .3s ease both;transition:all .2s}
+.cart-item:hover{border-color:var(--border2)}
+.ci-emoji{font-size:1.8rem;width:46px;height:46px;background:var(--surface2);border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:.86rem;font-weight:700;color:#fff}
+.ci-price{font-size:.74rem;color:var(--txt3);font-family:'DM Mono',monospace;margin-top:.1rem}
+.ci-sub{font-size:.88rem;font-weight:700;color:var(--blue2);font-family:'DM Mono',monospace;min-width:60px;text-align:right}
+.remove-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);
+  background:none;color:var(--txt3);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;transition:all .2s;font-family:inherit}
+.remove-btn:hover{border-color:var(--danger);color:var(--danger);background:rgba(239,68,68,.1)}
+.cart-empty{text-align:center;padding:4rem 2rem;color:var(--txt3);display:flex;flex-direction:column;align-items:center;gap:1rem}
+.cart-empty-icon{font-size:3.5rem;opacity:.35}
+
+/* ORDER BOX */
+.order-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.2rem;
+  display:flex;flex-direction:column;gap:.6rem;position:sticky;top:80px}
+.ob-title{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:800;color:#fff;
+  margin-bottom:.3rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.ob-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--txt2)}
+.ob-row span:last-child{font-family:'DM Mono',monospace;font-weight:600;color:#fff}
+.ob-row.total{margin-top:.4rem;padding-top:.7rem;border-top:1px solid var(--border);
+  font-weight:700;font-size:.92rem;color:#fff}
+.ob-row.total span:last-child{color:var(--gold);font-size:1.05rem}
+.checkout-btn{width:100%;margin-top:.5rem;padding:.75rem;border-radius:999px;
+  background:linear-gradient(135deg,var(--wa),#1aab4e);color:#fff;border:none;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:all .2s;box-shadow:0 0 20px rgba(37,211,102,.25)}
+.checkout-btn:hover{filter:brightness(1.08);box-shadow:0 0 30px rgba(37,211,102,.4)}
+.checkout-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* CHECKOUT FORM */
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.span2{grid-column:1/-1}
+.form-label{font-size:.76rem;font-weight:600;color:var(--txt2)}
+.form-input{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+  padding:.55rem .85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;
+  color:var(--txt);outline:none;transition:all .2s}
+.form-input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.form-input::placeholder{color:var(--txt3)}
+.form-select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+  padding:.55rem .85rem;font-family:inherit;font-size:.82rem;color:var(--txt);outline:none;
+  transition:all .2s;cursor:pointer}
+.form-select:focus{border-color:var(--blue2)}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);
+  backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;
+  padding:1rem;animation:overlayIn .2s ease}
+.modal-box{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rxl);
+  max-width:620px;width:100%;max-height:90vh;overflow:auto;animation:modalIn .3s cubic-bezier(.25,.46,.45,.94)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 1.4rem;border-bottom:1px solid var(--border)}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:#fff}
+.modal-close{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);
+  background:none;color:var(--txt2);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .18s;font-family:inherit;font-size:1rem}
+.modal-close:hover{border-color:var(--danger);color:var(--danger)}
+.modal-body{padding:1.2rem 1.4rem}
+
+/* OFFERS */
+.offers-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.offer-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rl);
+  overflow:hidden;transition:all .22s;cursor:pointer}
+.offer-card:hover{border-color:rgba(251,191,36,.4);transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.offer-img{height:105px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;
+  position:relative;background:linear-gradient(135deg,var(--surface3),var(--surface2))}
+.offer-tag{position:absolute;top:.5rem;left:.5rem;font-size:.62rem;font-weight:700;padding:.2rem .55rem;
+  border-radius:999px;background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.25)}
+.offer-disc{position:absolute;top:.5rem;right:.5rem;font-size:.68rem;font-weight:800;width:34px;height:34px;
+  border-radius:50%;background:var(--danger);color:#fff;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg)}
+.offer-body{padding:.85rem}
+.offer-name{font-size:.87rem;font-weight:700;color:#fff;margin-bottom:.22rem}
+.offer-desc{font-size:.7rem;color:var(--txt3);margin-bottom:.55rem;line-height:1.45}
+.offer-pricing{display:flex;align-items:baseline;gap:.45rem;margin-bottom:.5rem}
+.offer-new{font-size:1.08rem;font-weight:800;color:#fbbf24;font-family:'DM Mono',monospace}
+.offer-old{font-size:.78rem;color:var(--txt3);text-decoration:line-through;font-family:'DM Mono',monospace}
+.offer-add{width:100%;padding:.48rem;border-radius:9px;
+  background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;border:none;
+  font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
+.offer-add:hover{filter:brightness(1.1)}
+.offer-add.added{background:linear-gradient(90deg,#16a34a,#22c55e)}
+
+/* COBROS */
+.cobros-wrap{display:flex;flex-direction:column;gap:1rem}
+.cobros-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:.5rem}
+.cstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1rem 1.1rem}
+.cstat-label{font-size:.72rem;color:var(--txt3);font-weight:600;margin-bottom:.35rem}
+.cstat-val{font-size:1.45rem;font-weight:800;font-family:'DM Mono',monospace;margin-bottom:.2rem}
+.cstat-sub{font-size:.73rem;color:var(--txt3)}
+.c-blue2{color:var(--blue2)} .c-red2{color:var(--red)} .c-amber2{color:var(--amber)} .c-green{color:var(--success)}
+.rate-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;
+  background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.18);border-radius:999px;
+  font-size:.76rem;color:var(--success);margin-bottom:.25rem;font-weight:600;width:fit-content}
+.rate-dot{width:7px;height:7px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 8px var(--success);animation:pulse2 2s ease-in-out infinite}
+.add-contact-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:.6rem;align-items:end}
+.contacts-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.contacts-table th{padding:.65rem .9rem;text-align:left;font-size:.7rem;font-weight:700;
+  color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;
+  border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
+.contacts-table td{padding:.7rem .9rem;border-bottom:1px solid rgba(255,255,255,.04);
+  color:var(--txt2);vertical-align:middle}
+.contacts-table tr:last-child td{border-bottom:none}
+.contacts-table tr:hover td{background:rgba(255,255,255,.02)}
+.status-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;
+  border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.status-badge.paid{background:rgba(34,197,94,.12);color:var(--success);border:1px solid rgba(34,197,94,.2)}
+.status-badge.overdue{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.status-badge.today{background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.status-badge.upcoming{background:rgba(59,130,246,.12);color:var(--blue2);border:1px solid rgba(59,130,246,.2)}
+.wa-send-btn{padding:.32rem .65rem;border-radius:999px;background:rgba(37,211,102,.12);
+  color:var(--wa);border:1px solid rgba(37,211,102,.2);font-family:inherit;
+  font-size:.72rem;font-weight:600;cursor:pointer;transition:all .18s;white-space:nowrap}
+.wa-send-btn:hover{background:rgba(37,211,102,.22)}
+
+/* TOASTS */
+.toast-wrap{position:fixed;top:1rem;right:1rem;z-index:600;display:flex;flex-direction:column;gap:.45rem;pointer-events:none}
+.toast{padding:.65rem 1rem;border-radius:999px;font-size:.8rem;font-weight:600;
+  display:flex;align-items:center;gap:.5rem;animation:toast 3s ease forwards;
+  box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.success{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.25);color:#4ade80}
+.toast.error{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.25);color:#f87171}
+.toast.info{background:var(--surface);border:1px solid var(--border);color:var(--txt2)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:.8rem 2rem;display:flex;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.footer-text{font-size:.7rem;color:var(--txt3)}
+.platform-tags{display:flex;gap:.4rem;align-items:center}
+.ptag{font-size:.62rem;padding:.16rem .48rem;background:var(--surface2);
+  border:1px solid var(--border);border-radius:999px;color:var(--txt3)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .cobros-stats{grid-template-columns:1fr 1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .checkout-grid-layout{grid-template-columns:1fr !important}
+  .add-contact-form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .products-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:2rem 1.2rem 1.5rem}
+  .section{padding:1.2rem}
+  .offers-grid{grid-template-columns:1fr}
+  .topbar{padding:0 12px}
+  .topbar-nav{gap:4px}
+  .tnav{padding:6px 10px;font-size:11px}
+  .cobros-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.65rem}
+  .topbar-nav{display:none}
+}
+`;
+
+// ═══════════════════════════════════════════════════
+//  SUB-COMPONENTS (fixed: no hooks inside render fns)
+// ═══════════════════════════════════════════════════
+
+function Toast({ toasts }) {
+  return (
+    <div className="toast-wrap">
+      {toasts.map(t => (
+        <div key={t.id} className={`toast ${t.type}`}>
+          {t.type === "success" ? "✅" : t.type === "error" ? "❌" : "ℹ️"} {t.msg}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Topbar({ page, setPage, cartCount, bounce, isClientPortal }) {
+  // Si es cliente con portal autorizado, solo mostrar nav simplificado
+  const navItems = isClientPortal
+    ? [{ id:"portal", label:"💳 Portal de Pago" }]
+    : [
+        { id:"catalog", label:"Catálogo" },
+        { id:"cobros",  label:"Cobros WA" },
+        { id:"portal",  label:"Portal Pago" },
+        { id:"admin",   label:"Admin" },
+      ];
+
+  return (
+    <nav className="topbar">
+      <div className="topbar-brand">
+        <div className="topbar-icon">🏪</div>
+        <div>
+          <div className="topbar-title">SuperTienda 2026</div>
+          <div className="topbar-sub">{isClientPortal ? "Portal de Pagos" : "Plataforma Mayorista"}</div>
+        </div>
+        <span className="topbar-badge">{isClientPortal ? "PAGO" : "PRO"}</span>
+      </div>
+      <div className="topbar-nav">
+        {navItems.map(n => (
+          <button key={n.id} className={`tnav ${page === n.id ? "active" : ""}`} onClick={() => setPage(n.id)}>
+            {n.label}
+          </button>
+        ))}
+      </div>
+      <div className="topbar-actions">
+        {!isClientPortal && (
+          <button className={`cart-pill${bounce ? " bounce" : ""}`} onClick={() => setPage("cart")}>
+            🛒 Carrito
+            {cartCount > 0 && <span className="badge">{cartCount}</span>}
+          </button>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+function Ticker() {
+  const msg = "🚚 Envío gratis en compras +$50 · 💰 Paga con Zelle, PayPal o efectivo · 📱 WhatsApp para pedidos · 🏪 Mayorista Caracas · 📦 Calidad garantizada · ";
+  return (
+    <div className="ticker-wrap">
+      <div className="ticker-track">
+        <div className="ticker-item">{msg}</div>
+        <div className="ticker-item">{msg}</div>
+        <div className="ticker-item">{msg}</div>
+      </div>
+    </div>
+  );
+}
+
+function Hero({ onShowOffers, onScrollCatalog }) {
+  return (
+    <section className="hero">
+      <h1>Plataforma Mayorista 2026</h1>
+      <p>Catálogo digital + Sistema de cobros WhatsApp + Portal de pagos integrado. Todo en una sola plataforma para tu negocio.</p>
+      <div className="hero-actions">
+        <button className="btn-primary" onClick={onShowOffers}>🔥 Ver Ofertas del Día</button>
+        <button className="btn-secondary" onClick={onScrollCatalog}>Ver Catálogo →</button>
+      </div>
+    </section>
+  );
+}
+
+function ProductCard({ product, onAdd }) {
+  const [qty, setQty] = useState(product.min || 1);
+  const [added, setAdded] = useState(false);
+  const sc = stockColor(product.stock, product.min);
+
+  const handleAdd = () => {
+    onAdd(product, qty);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1800);
+  };
+
+  return (
+    <div className="product-card">
+      <div className="product-img">
+        <span style={{ fontSize: "3rem" }}>{product.emoji}</span>
+        <span className="p-cat">{product.cat}</span>
+        <span className="p-stock" style={{ background: sc + "22", color: sc, border: `1px solid ${sc}44` }}>
+          {product.stock} u.
+        </span>
+      </div>
+      <div className="product-body">
+        <div className="p-name">{product.name}</div>
+        <div className="p-desc">{product.desc}</div>
+        <div className="p-price">
+          {fmt(product.price)}
+          <span style={{ fontSize: ".7rem", color: "var(--txt3)", fontFamily: "inherit", fontWeight: 400 }}> / kg</span>
+        </div>
+        <div className="p-actions">
+          <div className="qty-ctrl">
+            <button className="qty-btn" onClick={() => setQty(q => Math.max(product.min, q - 1))}>−</button>
+            <span className="qty-val">{qty}</span>
+            <button className="qty-btn" onClick={() => setQty(q => Math.min(product.stock, q + 1))}>+</button>
+          </div>
+          <button
+            className={`add-btn${added ? " added" : ""}`}
+            onClick={handleAdd}
+            disabled={product.stock === 0}
+          >
+            {added ? "✓ Añadido" : "Agregar"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── CATALOG PAGE ──
+function CatalogPage({ onAdd, onShowOffers, catalogRef }) {
+  const [filter, setFilter] = useState("Todos");
+  const [search, setSearch]= useState("");
+
+  const filtered = PRODUCTS.filter(p =>
+    (filter === "Todos" || p.cat === filter) &&
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="section" ref={catalogRef}>
+      <Hero onShowOffers={onShowOffers} onScrollCatalog={() => {}} />
+      <div style={{ height: "1.5rem" }} />
+      <div className="sec-head">
+        <div>
+          <div className="sec-title">🛒 Catálogo de Productos</div>
+          <div className="sec-sub">Precios mayoristas · Calidad garantizada</div>
+        </div>
+        <div className="search-wrap">
+          <span className="search-ico">🔍</span>
+          <input
+            className="search-input"
+            placeholder="Buscar productos..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </div>
+      </div>
+      <div className="filters">
+        {CATEGORIES.map(cat => (
+          <button key={cat} className={`filter-btn${filter === cat ? " active" : ""}`} onClick={() => setFilter(cat)}>
+            {cat}
+          </button>
+        ))}
+      </div>
+      <div className="products-grid">
+        {filtered.length === 0
+          ? <div style={{ color: "var(--txt3)", fontSize: ".85rem", gridColumn: "1/-1", padding: "2rem 0" }}>No se encontraron productos.</div>
+          : filtered.map(p => <ProductCard key={p.id} product={p} onAdd={onAdd} />)
+        }
+      </div>
+    </div>
+  );
+}
+
+// ── CART PAGE ──
+function CartPage({ cart, setCart, setPage }) {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  return (
+    <div className="section">
+      <div className="sec-head">
+        <div><div className="sec-title">🛒 Tu Carrito</div></div>
+        <button className="btn-secondary" onClick={() => setPage("catalog")}>← Seguir comprando</button>
+      </div>
+      <div className="cart-layout">
+        <div className="cart-items">
+          {cart.length === 0 ? (
+            <div className="cart-empty">
+              <div className="cart-empty-icon">🛒</div>
+              <div>Tu carrito está vacío</div>
+              <button className="btn-primary" onClick={() => setPage("catalog")}>Ver productos</button>
+            </div>
+          ) : (
+            cart.map(item => (
+              <div key={item.id} className="cart-item">
+                <div className="ci-emoji">{item.emoji}</div>
+                <div className="ci-info">
+                  <div className="ci-name">{item.name}</div>
+                  <div className="ci-price">{fmt(item.price)} × {item.qty} kg</div>
+                </div>
+                <div className="ci-sub">{fmt(item.price * item.qty)}</div>
+                <button className="remove-btn" onClick={() => setCart(c => c.filter(i => i.id !== item.id))}>×</button>
+              </div>
+            ))
+          )}
+        </div>
+        {cart.length > 0 && (
+          <div className="order-box">
+            <div className="ob-title">Resumen del pedido</div>
+            {cart.map(i => (
+              <div key={i.id} className="ob-row">
+                <span>{i.emoji} {i.name} ×{i.qty}</span>
+                <span>{fmt(i.price * i.qty)}</span>
+              </div>
+            ))}
+            <div className="ob-row total">
+              <span>Total</span><span>{fmt(total)}</span>
+            </div>
+            <button className="checkout-btn" onClick={() => setPage("checkout")}>
+              Continuar al pago →
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── CHECKOUT PAGE ──
+function CheckoutPage({ cart, setCart, setPage, setLastOrder, toast }) {
+  const [form, setForm] = useState({ name:"", phone:"", address:"", schedule:"tarde", payment:"zelle", notes:"" });
+  const [submitting, setSubmitting] = useState(false);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  const submit = () => {
+    if (!form.name || !form.phone || !form.address) {
+      toast("Completa todos los campos obligatorios", "error"); return;
+    }
+    setSubmitting(true);
+    setTimeout(() => {
+      const order = { ...form, cart, total, id:"ORD-" + Date.now().toString().slice(-6), date: new Date().toLocaleString("es-VE") };
+      setLastOrder(order);
+      setCart([]);
+      setPage("thankyou");
+    }, 1200);
+  };
+
+  return (
+    <div className="section">
+      <div className="sec-head">
+        <div><div className="sec-title">📋 Datos de entrega</div></div>
+        <button className="btn-secondary" onClick={() => setPage("cart")}>← Volver al carrito</button>
+      </div>
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 320px", gap:"1.2rem", alignItems:"start" }} className="checkout-grid-layout">
+        <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1.4rem" }}>
+          <div className="checkout-grid">
+            <div className="form-group">
+              <label className="form-label">Nombre completo *</label>
+              <input className="form-input" placeholder="Tu nombre" value={form.name} onChange={set("name")} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Teléfono (WhatsApp) *</label>
+              <input className="form-input" placeholder="+58 4XX XXX XXXX" value={form.phone} onChange={set("phone")} />
+            </div>
+            <div className="form-group span2">
+              <label className="form-label">Dirección de entrega *</label>
+              <input className="form-input" placeholder="Av. Libertador, Urb. Las Mercedes, Caracas..." value={form.address} onChange={set("address")} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Horario de entrega</label>
+              <select className="form-select" value={form.schedule} onChange={set("schedule")}>
+                <option value="2h">En 2 horas</option>
+                <option value="tarde">Esta tarde (3–6 PM)</option>
+                <option value="siguiente">Próximo día hábil</option>
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Método de pago</label>
+              <select className="form-select" value={form.payment} onChange={set("payment")}>
+                <option value="zelle">💵 Zelle</option>
+                <option value="pagomovil">📱 Pago Móvil</option>
+                <option value="transferencia">🏦 Transferencia</option>
+                <option value="efectivo">💴 Efectivo</option>
+                <option value="paypal">🅿️ PayPal</option>
+                <option value="binance">₿ Binance/USDT</option>
+                <option value="fiado">🤝 Fiado</option>
+              </select>
+            </div>
+            <div className="form-group span2">
+              <label className="form-label">Notas adicionales</label>
+              <textarea className="form-input" style={{ resize:"vertical", minHeight:"70px" }}
+                placeholder="Instrucciones especiales..." value={form.notes} onChange={set("notes")} />
+            </div>
+          </div>
+        </div>
+        <div className="order-box">
+          <div className="ob-title">Tu pedido</div>
+          {cart.map(i => (
+            <div key={i.id} className="ob-row"><span>{i.emoji} {i.name} ×{i.qty}</span><span>{fmt(i.price * i.qty)}</span></div>
+          ))}
+          <div className="ob-row total"><span>Total</span><span>{fmt(total)}</span></div>
+          <button className="checkout-btn" onClick={submit} disabled={submitting}>
+            {submitting ? "⏳ Procesando..." : "📱 Confirmar por WhatsApp"}
+          </button>
+          <p style={{ fontSize:".72rem", color:"var(--txt3)", marginTop:".7rem", textAlign:"center", lineHeight:1.5 }}>
+            Al confirmar recibirás un resumen de tu pedido por WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── THANK YOU PAGE ──
+function ThankyouPage({ lastOrder, setPage }) {
+  return (
+    <div className="section" style={{ textAlign:"center", padding:"5rem 2rem" }}>
+      <div style={{ fontSize:"4rem", marginBottom:"1rem" }}>✅</div>
+      <div className="sec-title" style={{ fontSize:"1.4rem", marginBottom:".6rem" }}>¡Pedido confirmado!</div>
+      <p style={{ color:"var(--txt2)", marginBottom:"2rem", lineHeight:1.6 }}>
+        Tu pedido <strong style={{ color:"#fff" }}>#{lastOrder?.id}</strong> ha sido registrado.<br />
+        Recibirás confirmación por WhatsApp pronto.
+      </p>
+      <button className="btn-primary" onClick={() => setPage("catalog")}>Seguir comprando</button>
+    </div>
+  );
+}
+
+// ── COBROS PAGE ──
+function CobrosPage({ toast }) {
+  const [contacts, setContacts] = useState(DEMO_CONTACTS);
+  const [newContact, setNewContact] = useState({ name:"", phone:"", monto:"", venc:"" });
+  const [filter, setFilter] = useState("todos");
+  const [rate, setRate] = useState(BCV_PRELOADED.rate);
+  const [rateLive, setRateLive] = useState(false);
+  const [rateDate, setRateDate] = useState(BCV_PRELOADED.date);
+
+  useEffect(() => {
+    fetchBCVRate().then(({ rate: r, live }) => {
+      setRate(r);
+      setRateLive(live);
+      if (live) setRateDate(new Date().toLocaleDateString("es-VE"));
+    });
+  }, []);
+
+  const addContact = () => {
+    if (!newContact.name || !newContact.phone) { toast("Nombre y teléfono son obligatorios", "error"); return; }
+    setContacts(c => [...c, { ...newContact, id: Date.now(), pagado: false, limite: 200, notas: "" }]);
+    setNewContact({ name:"", phone:"", monto:"", venc:"" });
+    toast("Contacto agregado correctamente", "success");
+  };
+
+  const markPaid = id => {
+    setContacts(c => c.map(ct => ct.id === id ? { ...ct, pagado: true } : ct));
+    toast("Marcado como pagado ✅", "success");
+  };
+
+  const sendWA = contact => {
+    const portalLink = `${window.location.href.split('?')[0]}?portal=1&cliente=${contact.id}&monto=${contact.monto}&nombre=${encodeURIComponent(contact.name)}`;
+    const msg = `Hola ${contact.name} 👋\n\nTe recuerdo que tienes una deuda pendiente de *${fmt(contact.monto)}* (Bs ${toBs(contact.monto, rate)}).\n\n💳 Puedes realizar tu pago de forma segura aquí:\n${portalLink}\n\n_Múltiples métodos: Zelle, Pago Móvil, Transferencia, Efectivo y más._\n\nGracias 🙏`;
+    window.open(`https://api.whatsapp.com/send?phone=${contact.phone}&text=${encodeURIComponent(msg)}`, "_blank");
+  };
+
+  const filtered = contacts.filter(c => {
+    if (filter === "vencidos") return isOverdue(c);
+    if (filter === "hoy")      return isToday(c);
+    if (filter === "pagados")  return c.pagado;
+    return true;
+  });
+
+  const pendientes = contacts.filter(c => !c.pagado);
+  const vencidos   = contacts.filter(isOverdue);
+  const hoyList    = contacts.filter(isToday);
+  const pagados    = contacts.filter(c => c.pagado);
+  const totalPend  = pendientes.reduce((s,c) => s + Number(c.monto), 0);
+
+  const StatusBadge = ({ c }) => {
+    if (c.pagado)     return <span className="status-badge paid">✅ Pagado</span>;
+    if (isOverdue(c)) return <span className="status-badge overdue">🔴 Vencido</span>;
+    if (isToday(c))   return <span className="status-badge today">🟡 Hoy</span>;
+    return <span className="status-badge upcoming">🔵 Próximo</span>;
+  };
+
+  return (
+    <div className="section">
+      <div className="sec-head">
+        <div>
+          <div className="sec-title">💰 Sistema de Cobros WhatsApp</div>
+          <div className="sec-sub">Gestión automática de deudas y recordatorios</div>
+        </div>
+      </div>
+      <div className="cobros-wrap">
+        {/* Stats */}
+        <div className="cobros-stats">
+          {[
+            { label:"Total por cobrar", val:fmt(totalPend), sub:`${pendientes.length} deudas activas`, cls:"c-blue2" },
+            { label:"Vencidos",         val:vencidos.length, sub:fmt(vencidos.reduce((s,c)=>s+Number(c.monto),0)), cls:"c-red2" },
+            { label:"Vencen hoy",       val:hoyList.length, sub:fmt(hoyList.reduce((s,c)=>s+Number(c.monto),0)),   cls:"c-amber2" },
+            { label:"Cobrados",         val:pagados.length, sub:fmt(pagados.reduce((s,c)=>s+Number(c.monto),0)),   cls:"c-green" },
+          ].map((s,i) => (
+            <div className="cstat" key={i}>
+              <div className="cstat-label">{s.label}</div>
+              <div className={`cstat-val ${s.cls}`}>{s.val}</div>
+              <div className="cstat-sub">{s.sub}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Rate chip */}
+        <div style={{ display:"flex", gap:".5rem", alignItems:"center", flexWrap:"wrap" }}>
+          <div className="rate-chip">
+            <div className="rate-dot" style={{ background: rateLive ? "var(--success)" : "var(--amber)", boxShadow: rateLive ? "0 0 8px var(--success)" : "0 0 8px var(--amber)" }} />
+            Tasa BCV: <strong style={{ fontFamily:"'DM Mono',monospace" }}>{rate.toFixed(2)} Bs/$</strong>
+            &nbsp;·&nbsp;
+            <span style={{ opacity:.75 }}>{rateLive ? `⚡ En vivo · ${rateDate}` : `📦 Precargada · ${BCV_PRELOADED.date}`}</span>
+          </div>
+        </div>
+
+        {/* Add contact form */}
+        <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1rem" }}>
+          <div style={{ fontSize:".78rem", fontWeight:700, color:"var(--txt2)", marginBottom:".7rem" }}>➕ Agregar contacto / deuda</div>
+          <div className="add-contact-form">
+            <input className="form-input" placeholder="Nombre" value={newContact.name}
+              onChange={e => setNewContact(n => ({ ...n, name: e.target.value }))} />
+            <input className="form-input" placeholder="Teléfono (584...)" value={newContact.phone}
+              onChange={e => setNewContact(n => ({ ...n, phone: e.target.value }))} />
+            <input className="form-input" type="number" placeholder="Monto USD" value={newContact.monto}
+              onChange={e => setNewContact(n => ({ ...n, monto: e.target.value }))} />
+            <input className="form-input" type="date" value={newContact.venc}
+              onChange={e => setNewContact(n => ({ ...n, venc: e.target.value }))} />
+            <button className="btn-primary" onClick={addContact}>+ Agregar</button>
+          </div>
+        </div>
+
+        {/* Filters + table */}
+        <div>
+          <div className="filters">
+            {[["todos","Todos"],["vencidos","🔴 Vencidos"],["hoy","🟡 Hoy"],["pagados","✅ Pagados"]].map(([v,l]) => (
+              <button key={v} className={`filter-btn${filter===v?" active":""}`} onClick={() => setFilter(v)}>{l}</button>
+            ))}
+          </div>
+          <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", overflow:"auto" }}>
+            <table className="contacts-table">
+              <thead>
+                <tr>
+                  {["Contacto","Teléfono","Deuda USD","Deuda Bs","Vencimiento","Estado","Acciones"].map(h => (
+                    <th key={h}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map(c => (
+                  <tr key={c.id}>
+                    <td style={{ fontWeight:600, color:"#fff" }}>{c.name}</td>
+                    <td style={{ fontFamily:"'DM Mono',monospace", fontSize:".78rem" }}>{c.phone}</td>
+                    <td style={{ fontFamily:"'DM Mono',monospace", color:"var(--gold)" }}>{fmt(c.monto)}</td>
+                    <td style={{ fontFamily:"'DM Mono',monospace", color:"var(--blue2)", fontSize:".77rem" }}>{toBs(c.monto, rate)}</td>
+                    <td>{c.venc || "–"}</td>
+                    <td><StatusBadge c={c} /></td>
+                    <td>
+                      <div style={{ display:"flex", gap:".4rem", flexWrap:"wrap" }}>
+                        {!c.pagado && <button className="wa-send-btn" onClick={() => sendWA(c)}>📱 Cobrar</button>}
+                        <button className="wa-send-btn"
+                          style={{ background: c.pagado ? "rgba(34,197,94,.15)" : "rgba(255,255,255,.06)", color: c.pagado ? "var(--success)" : "var(--txt2)" }}
+                          onClick={() => markPaid(c.id)}>
+                          {c.pagado ? "✓ Pagado" : "Marcar pagado"}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {filtered.length === 0 && (
+                  <tr><td colSpan={7} style={{ textAlign:"center", color:"var(--txt3)", padding:"2rem" }}>Sin resultados</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── PORTAL PAGE ──
+function PortalPage({ clienteData }) {
+  const [rate, setRate] = useState(BCV_PRELOADED.rate);
+  const [rateLive, setRateLive] = useState(false);
+  const [rateDate, setRateDate] = useState(BCV_PRELOADED.date);
+  const [monto, setMonto] = useState(clienteData ? clienteData.monto : 50);
+  const [qrVisible, setQrVisible] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  useEffect(() => {
+    fetchBCVRate().then(({ rate: r, live }) => {
+      setRate(r);
+      setRateLive(live);
+      if (live) setRateDate(new Date().toLocaleDateString("es-VE"));
+    });
+  }, []);
+
+  const bs  = (monto * rate).toFixed(2);
+  const eur = (monto / 1.08).toFixed(2);
+  const gbp = (monto / 1.26).toFixed(2);
+
+  const portalLink = `${window.location.href.split('?')[0]}?portal=1&monto=${monto}`;
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(portalLink).then(() => {
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    });
+  };
+
+  const generateQR = () => setQrVisible(v => !v);
+
+  // Datos de cada método para copiar
+  const METODOS = [
+    { ico:"💵", name:"Zelle",         tipo:"virtual", desc:"Transferencia USD instantánea",
+      datos:"📧 Email: pagos@supertienda.com\n💵 Titular: SuperTienda 2026\n💰 Monto: $" + monto },
+    { ico:"📱", name:"Pago Móvil",    tipo:"virtual", desc:"Transferencia interbancaria VE",
+      datos:"🏦 Banco: Banesco\n📱 Teléfono: 0424-1234567\n🪪 RIF/CI: V-12345678\n💰 Monto: Bs " + bs },
+    { ico:"🅿️", name:"PayPal",        tipo:"virtual", desc:"Pago internacional",
+      datos:"📧 PayPal: pagos@supertienda.com\n💰 Monto: $" + monto },
+    { ico:"₿",  name:"Binance/USDT",  tipo:"virtual", desc:"Criptomonedas USDT/BTC",
+      datos:"🔑 Wallet USDT TRC20:\nTXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n💰 Monto: " + monto + " USDT" },
+    { ico:"🏦", name:"Transferencia", tipo:"virtual", desc:"Bancos locales venezolanos",
+      datos:"🏦 Banco: Banesco\n🪪 RIF: J-12345678-9\n💳 Cuenta: 0134-XXXX-XX-XXXXXXXXXX\n💰 Monto: Bs " + bs },
+    { ico:"💴", name:"Efectivo",      tipo:"efectivo", desc:"Pago en persona en tienda",
+      monto_usd: monto, monto_bs: bs },
+  ];
+
+  function MetodoCard({ m }) {
+    const [copied, setCopied] = useState(false);
+    const copy = () => {
+      navigator.clipboard.writeText(m.datos).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    };
+    if (m.tipo === "efectivo") {
+      return (
+        <div style={{ display:"flex", alignItems:"center", gap:".75rem", padding:".7rem .75rem", background:"var(--surface2)", borderRadius:"var(--r)", border:"1px solid var(--border)" }}>
+          <div style={{ fontSize:"1.4rem" }}>{m.ico}</div>
+          <div style={{ flex:1 }}>
+            <div style={{ fontWeight:600, color:"#fff", fontSize:".85rem" }}>{m.name}</div>
+            <div style={{ fontSize:".72rem", color:"var(--txt3)" }}>{m.desc}</div>
+          </div>
+          <div style={{ textAlign:"right" }}>
+            <div style={{ fontSize:".65rem", color:"var(--txt3)", marginBottom:".1rem" }}>A pagar en tienda</div>
+            <div style={{ fontFamily:"'DM Mono',monospace", fontWeight:800, color:"var(--gold)", fontSize:".95rem" }}>${m.monto_usd}</div>
+            <div style={{ fontFamily:"'DM Mono',monospace", color:"var(--blue2)", fontSize:".7rem" }}>Bs {m.monto_bs}</div>
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div style={{ display:"flex", alignItems:"center", gap:".75rem", padding:".7rem .75rem", background:"var(--surface2)", borderRadius:"var(--r)", border:"1px solid var(--border)" }}>
+        <div style={{ fontSize:"1.4rem" }}>{m.ico}</div>
+        <div style={{ flex:1 }}>
+          <div style={{ fontWeight:600, color:"#fff", fontSize:".85rem" }}>{m.name}</div>
+          <div style={{ fontSize:".72rem", color:"var(--txt3)" }}>{m.desc}</div>
+        </div>
+        <button onClick={copy} style={{
+          padding:".28rem .7rem", borderRadius:"999px", border:"1px solid " + (copied ? "rgba(34,197,94,.4)" : "var(--border2)"),
+          background: copied ? "rgba(34,197,94,.12)" : "var(--surface3)",
+          color: copied ? "var(--success)" : "var(--txt2)", fontFamily:"inherit",
+          fontSize:".68rem", fontWeight:700, cursor:"pointer", transition:"all .2s", whiteSpace:"nowrap"
+        }}>
+          {copied ? "✅ Copiado" : "📋 Copiar datos"}
+        </button>
+      </div>
+    );
+  }
+
+  // Si el cliente llega al portal (modo cliente enviado por WA), mostrar aviso
+  if (clienteData) {
+    return (
+      <div className="section">
+        <div style={{ background:"rgba(37,211,102,.06)", border:"1px solid rgba(37,211,102,.2)", borderRadius:"var(--rl)", padding:"1.2rem 1.4rem", marginBottom:"1.2rem", display:"flex", alignItems:"center", gap:"1rem" }}>
+          <div style={{ fontSize:"2rem" }}>🔔</div>
+          <div>
+            <div style={{ fontWeight:700, color:"var(--wa)", fontSize:".95rem", marginBottom:".2rem" }}>Hola {clienteData.name} — tienes una deuda pendiente</div>
+            <div style={{ fontSize:".82rem", color:"var(--txt2)" }}>
+              Monto adeudado: <strong style={{ color:"var(--gold)", fontFamily:"'DM Mono',monospace" }}>${fmt(clienteData.monto)}</strong>
+              &nbsp;·&nbsp; Bs <strong style={{ color:"var(--blue2)", fontFamily:"'DM Mono',monospace" }}>{(clienteData.monto * rate).toFixed(2)}</strong>
+              &nbsp;·&nbsp; Vencimiento: <strong style={{ color: isOverdue(clienteData) ? "var(--red)" : "var(--amber)" }}>{clienteData.venc}</strong>
+            </div>
+          </div>
+        </div>
+        <PortalInner monto={clienteData.monto} setMonto={setMonto} rate={rate} rateLive={rateLive} rateDate={rateDate}
+          bs={bs} eur={eur} gbp={gbp} qrVisible={qrVisible} generateQR={generateQR} linkCopied={linkCopied}
+          copyLink={copyLink} portalLink={portalLink} METODOS={METODOS} MetodoCard={MetodoCard} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="section">
+      <div className="sec-head">
+        <div>
+          <div className="sec-title">💳 Portal de Pagos</div>
+          <div className="sec-sub">Múltiples métodos · Tasa BCV actualizada</div>
+        </div>
+        <div className="rate-chip" style={{ margin:0 }}>
+          <div className="rate-dot" style={{ background: rateLive ? "var(--success)" : "var(--amber)", boxShadow: rateLive ? "0 0 8px var(--success)" : "0 0 8px var(--amber)" }} />
+          <span>{rate.toFixed(2)} Bs/$ · {rateLive ? `⚡ ${rateDate}` : `📦 ${BCV_PRELOADED.date}`}</span>
+        </div>
+      </div>
+
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"1.2rem", marginBottom:"1.2rem" }}>
+        {/* Calculator */}
+        <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1.5rem" }}>
+          <div style={{ fontSize:"1rem", fontWeight:700, color:"#fff", marginBottom:"1rem", fontFamily:"'Syne',sans-serif" }}>🧮 Calculadora de Montos</div>
+          <div style={{ display:"flex", alignItems:"center", gap:"1rem", marginBottom:"1.2rem" }}>
+            <label style={{ fontSize:".82rem", color:"var(--txt2)", flexShrink:0 }}>Monto USD:</label>
+            <input type="number" value={monto} onChange={e => setMonto(Number(e.target.value))}
+              className="form-input" style={{ width:"110px" }} />
+          </div>
+          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:".6rem" }}>
+            {[
+              { label:"Bolívares (Bs)", val:`Bs ${bs}`, color:"var(--blue2)" },
+              { label:"Euros (€)",      val:`€ ${eur}`, color:"var(--gold)" },
+              { label:"Libras (£)",     val:`£ ${gbp}`, color:"var(--pink)" },
+              { label:"Dólares ($)",    val:fmt(monto), color:"var(--success)" },
+            ].map(c => (
+              <div key={c.label} style={{ background:"var(--surface2)", padding:".85rem", borderRadius:"var(--r)", textAlign:"center" }}>
+                <div style={{ fontSize:".72rem", color:"var(--txt3)", marginBottom:".3rem" }}>{c.label}</div>
+                <div style={{ fontSize:"1.1rem", fontWeight:700, color:c.color, fontFamily:"'DM Mono',monospace" }}>{c.val}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Methods */}
+        <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1.5rem" }}>
+          <div style={{ fontSize:"1rem", fontWeight:700, color:"#fff", marginBottom:"1rem", fontFamily:"'Syne',sans-serif" }}>💳 Métodos de Pago</div>
+          <div style={{ display:"grid", gap:".5rem" }}>
+            {METODOS.map(m => <MetodoCard key={m.name} m={m} />)}
+          </div>
+        </div>
+      </div>
+
+      {/* QR + Copiar enlace */}
+      <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1.5rem" }}>
+        <div style={{ display:"flex", alignItems:"center", gap:"1.5rem", flexWrap:"wrap" }}>
+          <div style={{ flexShrink:0 }}>
+            {qrVisible ? (
+              <div style={{ width:120, height:120, background:"#fff", borderRadius:"var(--r)", display:"flex", alignItems:"center", justifyContent:"center", padding:"8px" }}>
+                <img src={`https://api.qrserver.com/v1/create-qr-code/?size=104x104&data=${encodeURIComponent(portalLink)}`}
+                  alt="QR Portal" style={{ width:"100%", height:"100%", borderRadius:"4px" }} />
+              </div>
+            ) : (
+              <div style={{ width:120, height:120, background:"var(--surface2)", borderRadius:"var(--rl)", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:".4rem", fontSize:"2.8rem", border:"1px solid var(--border)" }}>
+                📱
+              </div>
+            )}
+          </div>
+          <div style={{ flex:1 }}>
+            <div style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:".95rem", color:"#fff", marginBottom:".35rem" }}>
+              Comparte tu enlace de pago
+            </div>
+            <div style={{ fontSize:".8rem", color:"var(--txt3)", marginBottom:".85rem", lineHeight:1.5 }}>
+              Genera un QR o copia el enlace directo para que tus clientes paguen desde cualquier dispositivo.
+            </div>
+            <div style={{ background:"var(--surface2)", borderRadius:"var(--r)", padding:".5rem .8rem", fontSize:".72rem", color:"var(--txt2)", fontFamily:"'DM Mono',monospace", marginBottom:".75rem", wordBreak:"break-all", border:"1px solid var(--border)" }}>
+              {portalLink}
+            </div>
+            <div style={{ display:"flex", gap:".5rem", flexWrap:"wrap" }}>
+              <button className="btn-primary" style={{ fontSize:".78rem", padding:"8px 18px" }} onClick={generateQR}>
+                {qrVisible ? "🙈 Ocultar QR" : "📲 Activar QR"}
+              </button>
+              <button className="btn-secondary" style={{ fontSize:".78rem", padding:"8px 18px", borderColor: linkCopied ? "rgba(34,197,94,.5)" : undefined, color: linkCopied ? "var(--success)" : undefined }} onClick={copyLink}>
+                {linkCopied ? "✅ ¡Enlace copiado!" : "📋 Copiar enlace"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── ADMIN PAGE ──
+function AdminPage({ cart, toast }) {
+  const totalInventario = PRODUCTS.reduce((s, p) => s + p.price * p.stock, 0);
+  const lowStock = PRODUCTS.filter(p => p.stock <= p.min * 1.5);
+
+  return (
+    <div className="section">
+      <div className="sec-head">
+        <div>
+          <div className="sec-title">⚙️ Panel de Administración</div>
+          <div className="sec-sub">Visión general del negocio</div>
+        </div>
+      </div>
+
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:".85rem", marginBottom:"1.5rem" }}>
+        {[
+          { ico:"📦", label:"Productos",        val:PRODUCTS.length,   sub:"en catálogo",       color:"var(--blue2)" },
+          { ico:"💰", label:"Valor inventario", val:fmt(totalInventario), sub:"stock total",    color:"var(--gold)" },
+          { ico:"⚠️", label:"Stock bajo",       val:lowStock.length,    sub:"requieren atención",color:"var(--red)" },
+        ].map(s => (
+          <div key={s.label} style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", padding:"1.2rem" }}>
+            <div style={{ fontSize:"1.6rem", marginBottom:".5rem" }}>{s.ico}</div>
+            <div style={{ fontSize:".72rem", color:"var(--txt3)", marginBottom:".25rem" }}>{s.label}</div>
+            <div style={{ fontSize:"1.5rem", fontWeight:800, color:s.color, fontFamily:"'DM Mono',monospace" }}>{s.val}</div>
+            <div style={{ fontSize:".72rem", color:"var(--txt3)", marginTop:".15rem" }}>{s.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--rl)", overflow:"auto", marginBottom:"1.2rem" }}>
+        <div style={{ padding:".9rem 1.1rem", borderBottom:"1px solid var(--border)", fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:".88rem" }}>
+          📊 Estado del inventario
+        </div>
+        <table className="contacts-table">
+          <thead>
+            <tr>{["Producto","Cat.","Precio","Stock","Mínimo","Estado"].map(h => <th key={h}>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {PRODUCTS.map(p => {
+              const sc = stockColor(p.stock, p.min);
+              const lbl = p.stock <= p.min ? "Crítico" : p.stock <= p.min * 2 ? "Bajo" : "OK";
+              return (
+                <tr key={p.id}>
+                  <td style={{ fontWeight:600, color:"#fff" }}>{p.emoji} {p.name}</td>
+                  <td style={{ color:"var(--txt3)" }}>{p.cat}</td>
+                  <td style={{ fontFamily:"'DM Mono',monospace", color:"var(--gold)" }}>{fmt(p.price)}</td>
+                  <td style={{ fontFamily:"'DM Mono',monospace", fontWeight:700, color:sc }}>{p.stock}</td>
+                  <td style={{ fontFamily:"'DM Mono',monospace", color:"var(--txt3)" }}>{p.min}</td>
+                  <td>
+                    <span style={{ fontSize:".7rem", fontWeight:700, padding:".2rem .55rem", borderRadius:"999px",
+                      background:sc+"18", color:sc, border:`1px solid ${sc}30` }}>{lbl}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div style={{ background:"rgba(245,158,11,.07)", border:"1px solid rgba(245,158,11,.2)", borderRadius:"var(--rl)", padding:"1rem 1.2rem" }}>
+        <div style={{ fontWeight:700, color:"var(--amber)", marginBottom:".4rem" }}>⚠️ Alertas de stock bajo</div>
+        {lowStock.length === 0
+          ? <div style={{ color:"var(--txt3)", fontSize:".82rem" }}>✅ Todos los productos tienen stock suficiente.</div>
+          : lowStock.map(p => (
+              <div key={p.id} style={{ fontSize:".8rem", color:"var(--txt2)", marginTop:".3rem" }}>
+                {p.emoji} <strong>{p.name}</strong>: {p.stock} unidades (mínimo {p.min})
+              </div>
+            ))
+        }
+      </div>
+    </div>
+  );
+}
+
+// ── OFFERS MODAL ──
+function OffersModal({ onClose, addToCart }) {
+  return (
+    <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="modal-box">
+        <div className="modal-head">
+          <div className="modal-title">🔥 Ofertas del Día — Precio Mayorista Especial</div>
+          <button className="modal-close" onClick={onClose}>✕</button>
+        </div>
+        <div className="modal-body">
+          <div className="offers-grid">
+            {OFFERS.map(offer => {
+              const [added, setAdded] = useState(false);
+              const handle = () => {
+                addToCart({ ...offer, price: offer.offerPrice, min: 1, cat:"Oferta" }, 1);
+                setAdded(true);
+                setTimeout(() => { setAdded(false); onClose(); }, 1200);
+              };
+              return (
+                <div className="offer-card" key={offer.id}>
+                  <div className="offer-img">
+                    <span style={{ fontSize:"2.8rem" }}>{offer.emoji}</span>
+                    <span className="offer-tag">{offer.tag}</span>
+                    <span className="offer-disc">−{offer.discount}%</span>
+                  </div>
+                  <div className="offer-body">
+                    <div className="offer-name">{offer.name}</div>
+                    <div className="offer-desc">{offer.desc}</div>
+                    <div className="offer-pricing">
+                      <span className="offer-new">{fmt(offer.offerPrice)}</span>
+                      <span className="offer-old">{fmt(offer.originalPrice)}</span>
+                    </div>
+                    <button className={`offer-add${added ? " added" : ""}`} onClick={handle}>
+                      {added ? "✓ Añadido" : "Agregar con descuento"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════
+//  MAIN APP
+// ═══════════════════════════════════════════════════
+function App() {
+  // Detecta si el cliente llegó via enlace autorizado de WhatsApp
+  const urlParams = new URLSearchParams(window.location.search);
+  const isClientPortal = urlParams.get("portal") === "1";
+  const clienteData = isClientPortal ? {
+    id: urlParams.get("cliente"),
+    name: decodeURIComponent(urlParams.get("nombre") || "Cliente"),
+    monto: Number(urlParams.get("monto") || 0),
+    venc: urlParams.get("venc") || "",
+    pagado: false
+  } : null;
+
+  const [page, setPage]           = useState(isClientPortal ? "portal" : "catalog");
+  const [cart, setCart]           = useState([]);
+  const [lastOrder, setLastOrder] = useState(null);
+  const [showOffers, setShowOffers] = useState(false);
+  const [bounce, setBounce]       = useState(false);
+  const [toasts, setToasts]       = useState([]);
+  const catalogRef = useRef(null);
+
+  const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  const toast = useCallback((msg, type = "info") => {
+    const id = Date.now() + Math.random();
+    setToasts(t => [...t, { id, msg, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3200);
+  }, []);
+
+  const addToCart = useCallback((product, qty) => {
+    setCart(c => {
+      const ex = c.find(i => i.id === product.id);
+      if (ex) return c.map(i => i.id === product.id ? { ...i, qty: i.qty + qty } : i);
+      return [...c, { ...product, qty }];
+    });
+    setBounce(true);
+    setTimeout(() => setBounce(false), 500);
+    toast(`${product.emoji} ${product.name} añadido al carrito`, "success");
+  }, [toast]);
+
+  const scrollCatalog = () => {
+    if (catalogRef.current) catalogRef.current.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const renderPage = () => {
+    switch (page) {
+      case "cart":     return <CartPage cart={cart} setCart={setCart} setPage={setPage} />;
+      case "checkout": return <CheckoutPage cart={cart} setCart={setCart} setPage={setPage} setLastOrder={setLastOrder} toast={toast} />;
+      case "thankyou": return <ThankyouPage lastOrder={lastOrder} setPage={setPage} />;
+      case "cobros":   return <CobrosPage toast={toast} />;
+      case "portal":   return <PortalPage clienteData={clienteData} />;
+      case "admin":    return <AdminPage cart={cart} toast={toast} />;
+      default:         return (
+        <>
+          <Hero onShowOffers={() => setShowOffers(true)} onScrollCatalog={scrollCatalog} />
+          <CatalogPage onAdd={addToCart} onShowOffers={() => setShowOffers(true)} catalogRef={catalogRef} />
+        </>
+      );
+    }
+  };
+
+  return (
+    <>
+      <style>{css}</style>
+
+      {/* Ambient BG */}
+      <div className="bg-canvas" aria-hidden="true">
+        <div className="orb orb1" /><div className="orb orb2" /><div className="orb orb3" /><div className="orb orb4" />
+      </div>
+      <div className="bg-grid" aria-hidden="true" />
+
+      <div className="app">
+        <Topbar page={page} setPage={setPage} cartCount={cartCount} bounce={bounce} isClientPortal={isClientPortal} />
+        {page === "catalog" && <Ticker />}
+
+        <main style={{ flex:1 }}>
+          {renderPage()}
+        </main>
+
+        <footer className="footer">
+          <span className="footer-text">© 2026 SuperTienda · Plataforma Mayorista Integrada</span>
+          <span className="footer-text">Caracas, VE · 🛒 Catálogo + 💸 Cobros + 💳 Portal</span>
+          <div className="platform-tags">
+            {["iOS","Android","Mac","Windows","PWA"].map(p => (
+              <span key={p} className="ptag">{p}</span>
+            ))}
+          </div>
+        </footer>
+      </div>
+
+      {showOffers && <OffersModal onClose={() => setShowOffers(false)} addToCart={addToCart} />}
+      <Toast toasts={toasts} />
+    </>
+  );
+}
+
+// ═══════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════
+setTimeout(() => {
+  const loading = document.getElementById('loading');
+  loading.style.opacity = '0';
+  setTimeout(() => {
+    loading.style.display = 'none';
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  }, 500);
+}, 1800);
+</script>
+<!-- ═══ PWA INSTALL BANNER ═══ -->
+<div id="pwa-banner" style="display:none">
+  <div class="pwa-icon">🏪</div>
+  <div class="pwa-text">
+    <div class="pwa-title">Instalar SuperTienda 2026</div>
+    <div class="pwa-sub">Acceso rápido · Funciona offline · Sin App Store</div>
+  </div>
+  <button class="pwa-install" id="pwa-install-btn">⬇ Instalar</button>
+  <button class="pwa-close" id="pwa-close-btn">✕</button>
+</div>
+
+<!-- iOS Install Tip -->
+<div id="ios-tip">
+  <div class="ios-tip-title">📲 Instalar en iPhone / iPad</div>
+  <div class="ios-tip-steps">
+    1️⃣ Toca el botón <strong>Compartir</strong> (⬆️ en Safari)<br>
+    2️⃣ Selecciona <strong>"Agregar a pantalla de inicio"</strong><br>
+    3️⃣ Toca <strong>"Agregar"</strong> — ¡listo!
+  </div>
+  <button class="ios-tip-close" onclick="document.getElementById('ios-tip').style.display='none'">Entendido ✓</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  SERVICE WORKER — Cache offline completo
+// ═══════════════════════════════════════════════════
+const SW_CODE = `
+const CACHE = 'supertienda-v1';
+const ASSETS = [
+  self.registration.scope,
+  'https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap',
+  'https://unpkg.com/react@18/umd/react.development.js',
+  'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
+  'https://unpkg.com/@babel/standalone/babel.min.js'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => {
+      return Promise.allSettled(ASSETS.map(a => c.add(a).catch(() => {})));
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(res => {
+        if (res && res.status === 200 && res.type !== 'opaque') {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => cached || new Response('Offline', {status:503}));
+    })
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const blob = new Blob([SW_CODE], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL, { scope: './' })
+    .then(reg => console.log('✅ SW registrado:', reg.scope))
+    .catch(err => console.warn('SW error:', err));
+}
+
+// ═══════════════════════════════════════════════════
+//  PWA INSTALL LOGIC
+// ═══════════════════════════════════════════════════
+let deferredPrompt = null;
+const banner   = document.getElementById('pwa-banner');
+const installBtn = document.getElementById('pwa-install-btn');
+const closeBtn   = document.getElementById('pwa-close-btn');
+const iosTip     = document.getElementById('ios-tip');
+
+// Detect iOS
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after 3 seconds if not already installed
+  if (!isInStandaloneMode) {
+    setTimeout(() => { banner.style.display = 'flex'; }, 3000);
+  }
+});
+
+installBtn && installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.style.display = 'none';
+    if (outcome === 'accepted') console.log('✅ App instalada');
+  } else if (isIOS) {
+    banner.style.display = 'none';
+    iosTip.style.display = 'block';
+  }
+});
+
+closeBtn && closeBtn.addEventListener('click', () => {
+  banner.style.display = 'none';
+  // On iOS show the tip instead
+  if (isIOS && !isInStandaloneMode) {
+    setTimeout(() => { iosTip.style.display = 'block'; }, 400);
+  }
+});
+
+// iOS: show tip after load if not installed
+if (isIOS && !isInStandaloneMode) {
+  setTimeout(() => { iosTip.style.display = 'block'; }, 4000);
+}
+
+// Already installed event
+window.addEventListener('appinstalled', () => {
+  banner.style.display = 'none';
+  deferredPrompt = null;
+  console.log('🎉 SuperTienda instalada correctamente');
+});
+</script>
+
+</body>
+</html>
